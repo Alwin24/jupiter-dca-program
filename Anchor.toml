@@ -1,4 +1,5 @@
 [toolchain]
+anchor_version = "0.32.1"
 package_manager = "bun"
 
 [features]
@@ -6,7 +7,10 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-jupiter_dca_program = "4rUz7zBmp19DczMWwqh5BagKbPxApbvcLRhsAyGgCfLT"
+jupiter_dca_program = "BJtVmmKQq1fcgbyWtU1PBbyftNdKXpz4gnCaMFpVyuBz"
+
+[programs.devnet]
+jupiter_dca_program = "BJtVmmKQq1fcgbyWtU1PBbyftNdKXpz4gnCaMFpVyuBz"
 
 [registry]
 url = "https://api.apr.dev"
@@ -16,4 +20,4 @@ cluster = "localnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
-test = "bunx ts-mocha -p ./tsconfig.json -t 1000000 \"tests/**/*.ts\""
+test = "bunx ts-mocha -p ./tsconfig.json -r dotenv/config -t 1000000 \"tests/**/*.ts\""
