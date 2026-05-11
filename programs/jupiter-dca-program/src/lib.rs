@@ -17,4 +17,22 @@ declare_id!("BJtVmmKQq1fcgbyWtU1PBbyftNdKXpz4gnCaMFpVyuBz");
 #[program]
 pub mod jupiter_dca_program {
     use super::*;
+
+    pub fn create_dca(
+        ctx: Context<CreateDca>,
+        nonce: u64,
+        amount_per_cycle: u64,
+        min_out_per_cycle: u64,
+        interval_seconds: u64,
+        total_cycles: u64,
+    ) -> Result<()> {
+        create_dca_handler(
+            ctx,
+            nonce,
+            amount_per_cycle,
+            min_out_per_cycle,
+            interval_seconds,
+            total_cycles,
+        )
+    }
 }
