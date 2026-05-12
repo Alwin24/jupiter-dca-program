@@ -13,6 +13,7 @@ pub use instructions::*;
 pub use state::*;
 
 declare_id!("BJtVmmKQq1fcgbyWtU1PBbyftNdKXpz4gnCaMFpVyuBz");
+declare_program!(jupiter);
 
 #[program]
 pub mod jupiter_dca_program {
@@ -34,5 +35,12 @@ pub mod jupiter_dca_program {
             interval_seconds,
             total_cycles,
         )
+    }
+
+    pub fn execute_swap<'info>(
+        ctx: Context<'_, '_, 'info, 'info, ExecuteSwap<'info>>,
+        jupiter_data: Vec<u8>,
+    ) -> Result<()> {
+        execute_swap_handler(ctx, jupiter_data)
     }
 }
