@@ -43,4 +43,12 @@ pub mod jupiter_dca_program {
     ) -> Result<()> {
         execute_swap_handler(ctx, jupiter_data)
     }
+
+    pub fn claim_output(ctx: Context<ClaimOutput>) -> Result<()> {
+        claim_output_handler(ctx)
+    }
+
+    pub fn close_dca(ctx: Context<CloseDca>) -> Result<()> {
+        close_dca_handler(ctx)
+    }
 }
