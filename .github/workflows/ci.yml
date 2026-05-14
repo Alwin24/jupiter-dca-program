@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.89.0
+          components: rustfmt, clippy
+
+      - name: Install Solana CLI
+        run: |
+          sh -c "$(curl -sSfL https://release.solana.com/v2.1.0/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> $GITHUB_PATH
+
+      - name: Install Anchor CLI
+        run: cargo install --git https://github.com/coral-xyz/anchor --tag v0.32.1 anchor-cli --locked
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v1
+
+      - name: Install surfpool
+        run: cargo install surfpool --locked
+
+      - name: bun install
+        run: bun install
+
+      - name: cargo fmt --check
+        run: cargo fmt --check
+
+      - name: cargo clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: anchor build
+        run: anchor build
+
+      - name: cargo unit tests
+        run: cargo test --manifest-path programs/jupiter-dca-program/Cargo.toml --lib
+
+      - name: Start surfpool
+        run: surfpool start --network mainnet &
+
+      - name: Wait for surfpool RPC
+        run: |
+          for i in $(seq 1 60); do
+            if curl -sS http://127.0.0.1:8899 > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          echo "surfpool didn't come up"
+          exit 1
+
+      - name: anchor test
+        run: anchor test --skip-local-validator --skip-build
